@@ -264,6 +264,66 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1233703075629699948, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_Spacing.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1233703075629699948, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_Spacing.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1233703075629699948, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_ItemsToInstantiate.Array.data[0].Probability
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1233703075629699948, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_ItemsToInstantiate.Array.data[1].Probability
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 1233703075629699948, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_ItemsToInstantiate.Array.data[2].Probability
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 3346200938228620763, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_Spacing.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3346200938228620763, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_Spacing.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3346200938228620763, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_ItemsToInstantiate.Array.data[0].Probability
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3346200938228620763, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_ItemsToInstantiate.Array.data[1].Probability
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 3346200938228620763, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_ItemsToInstantiate.Array.data[2].Probability
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6077157756559958007, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6478126867990584727, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_Spacing.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6478126867990584727, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_Spacing.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933354347344377743, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_Spacing.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933354347344377743, guid: b675ef20879a16048921420170ad82b3, type: 3}
+      propertyPath: m_Spacing.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8999883779880773079, guid: b675ef20879a16048921420170ad82b3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
