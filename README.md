@@ -7,7 +7,7 @@
 
 | ゲーム画面 | 
 | :---: | 
-| ![ゲーム画面](Docs/Images/ingame.png) | 
+| ![ゲーム画面](Images/ingame.png) | 
 
 ---
 
