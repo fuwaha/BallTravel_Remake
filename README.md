@@ -102,7 +102,7 @@ Shift で踏ん張りながら Space を押し続けると、最小〜最大ジ�
 | エンジン | Unity 6(6000.3.13f1) |
 | レンダーパイプライン | URP |
 | 言語 | C# |
-| 主なパッケージ | Input System / Cinemachine / UniTask / DOTween / VFX Graph / TextMesh Pro |
+| 主なパッケージ | Input System / UniTask / DOTween / VFX Graph / TextMesh Pro / ProBuilder|
 | 対応プラットフォーム | Windows |
 
 ## 制作情報
