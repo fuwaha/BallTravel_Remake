@@ -212,6 +212,12 @@ namespace BallTravel_Remake.Scripts.Managers
             SceneController.LoadScene(SceneController.SceneName.Title);
         }
 
+        public async void ChangeSceneToTutorial()
+        {
+            await _fader.StartFade();
+            SceneController.LoadScene(SceneController.SceneName.Tutorial);
+        }
+
         public async void ChangeSceneToStage1()
         {
             await _fader.StartFade();
