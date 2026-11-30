@@ -21,6 +21,8 @@ namespace BallTravel_Remake.Scripts.Player
         [SerializeField] private float _maxHealth = 100;
         [Tooltip("一秒ごとに与えるダメージ")]
         [SerializeField] private float _damagePerSecond = 2f;
+                [Tooltip("二回目以降針に触れたときに与えるダメージ")]
+        [SerializeField] private float _damage = 5f;
         public float MaxHealth => _maxHealth;
 
         public event Action OnDead;
@@ -44,10 +46,9 @@ namespace BallTravel_Remake.Scripts.Player
             GameManager.Instance.OnCheckPointReached -= SaveHealth;
         }
 
-        //チェックポイントに触れたとき: 継続ダメージを止めて、今の体力を保存する(回復はしない)
+        //チェックポイントに触れたとき: 今の体力を保存する(回復はしない)
         private void SaveHealth()
         {
-            StopDotDamage();
             _savedHealth = _currentHealth;
         }
 
@@ -87,11 +88,18 @@ namespace BallTravel_Remake.Scripts.Player
         }
         
         //徐々にダメージを与える
-        private void DotDamage() { TakeDamage(_damagePerSecond * Time.deltaTime); }
+        private void DotDamage()
+        {
+            TakeDamage(_damagePerSecond * Time.deltaTime); 
+        }
 
         public void DotTrigger()
         {
-            if (IsDamaged) return;
+            if (IsDamaged)
+            {
+                TakeDamage(_damage);
+                return;
+            }
             
             OnDamaged?.Invoke();
             IsDamaged = true; 

@@ -9,34 +9,75 @@ namespace BallTravel_Remake.Scripts.UI
     public class TypeWriterEffect : MonoBehaviour
     {
         [SerializeField] private TMP_Text _tutorialUI;
-        [SerializeField] private string _uiText;
-        [SerializeField] private float _showSpeed = 0.5f;
+        private CancellationToken _destroyToken;
+        private CancellationTokenSource _showCts;
+        public static TypeWriterEffect Instance { get; private set; }
 
-        void Start()
+        void Awake()
         {
-            ShowText(this.GetCancellationTokenOnDestroy()).Forget();
+            if (Instance == null)
+                Instance = this;
+
+            _destroyToken = this.GetCancellationTokenOnDestroy();
         }
 
-        //テキストをタイプライターのように一文字ずつ表示する
-        private async UniTask ShowText(CancellationToken token)
+        //テキストをタイプライターのように一文字ずつ表示、一定時間で削除
+        public async UniTask ShowText(float showSpeed,float holdTime,float eraseSpeed,string uiText)
         {
-            _tutorialUI.text = "";
+            // 破棄用トークンとつないだ、この呼び出し専用のCTSを作る
+            CancellationTokenSource prevCts = _showCts;
+            CancellationTokenSource cts = CancellationTokenSource.CreateLinkedTokenSource(_destroyToken);
+            _showCts = cts;
+            CancellationToken token = cts.Token;
 
-            for (int i = 0; i < _uiText.Length; i++)
+            // 先に最新を差し替えてから前の表示を中断する（前の finally が最新ではないと判断できるように）
+            prevCts?.Cancel();
+
+            try
             {
-                // \n を検出したら改行する
-                if (_uiText[i] == '\\' && i + 1 < _uiText.Length
-                    && _uiText[i + 1] == 'n')
+                _tutorialUI.text = "";
+
+                //表示
+                for (int i = 0; i < uiText.Length; i++)
                 {
-                    _tutorialUI.text += "\n";
-                    i++; // 次の n をスキップ
-                }
-                else
-                {
-                    _tutorialUI.text += _uiText[i];
+                    // \n を検出したら改行する
+                    if (uiText[i] == '\\' && i + 1 < uiText.Length
+                        && uiText[i + 1] == 'n')
+                    {
+                        _tutorialUI.text += "\n";
+                        i++; // 次の n をスキップ
+                    }
+                    else
+                    {
+                        _tutorialUI.text += uiText[i];
+                    }
+
+                    await UniTask.Delay(TimeSpan.FromSeconds(showSpeed), cancellationToken: token);
                 }
 
-                await UniTask.Delay(TimeSpan.FromSeconds(_showSpeed), cancellationToken: token);
+                //しばらくそのまま
+                await UniTask.Delay(TimeSpan.FromSeconds(holdTime), cancellationToken: token);
+
+                //末尾から一文字ずつ消す
+                string shownText = _tutorialUI.text;
+                for (int i = shownText.Length - 1; i >= 0; i--)
+                {
+                    _tutorialUI.text = shownText.Substring(0, i);
+                    await UniTask.Delay(TimeSpan.FromSeconds(eraseSpeed), cancellationToken: token);
+                }
+            }
+            finally
+            {
+                // 自分が最新の呼び出しのときだけ後片付けをする
+                if (_showCts == cts)
+                {
+                    _showCts = null;
+
+                    if (_tutorialUI != null)
+                        _tutorialUI.text = "";
+                }
+
+                cts.Dispose();
             }
         }
     }
