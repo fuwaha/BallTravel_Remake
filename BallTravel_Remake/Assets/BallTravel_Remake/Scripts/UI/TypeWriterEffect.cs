@@ -3,6 +3,7 @@ using UnityEngine;
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using BallTravel_Remake.Scripts.Managers;
 
 namespace BallTravel_Remake.Scripts.UI
 {
@@ -19,6 +20,25 @@ namespace BallTravel_Remake.Scripts.UI
                 Instance = this;
 
             _destroyToken = this.GetCancellationTokenOnDestroy();
+        }
+
+        void Start()
+        {
+            GameManager.Instance.OnGameClear += StopAndClear;
+            GameManager.Instance.OnGameOver += StopAndClear;
+        }
+
+        void OnDestroy()
+        {
+            GameManager.Instance.OnGameClear -= StopAndClear;
+            GameManager.Instance.OnGameOver -= StopAndClear;
+        }
+
+        //表示中の処理を中断してテキストを空にする
+        private void StopAndClear()
+        {
+            _showCts?.Cancel();
+            _tutorialUI.text = "";
         }
 
         //テキストをタイプライターのように一文字ずつ表示、一定時間で削除

@@ -449,12 +449,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2607440509174753162}
-  - component: {fileID: 4013564283698721042}
-  - component: {fileID: 6527045419957533333}
   - component: {fileID: 8339374178936333878}
   - component: {fileID: 7363324196431688622}
   - component: {fileID: 7600744896056256158}
   - component: {fileID: 9024808445100382077}
+  - component: {fileID: 4013564283698721042}
+  - component: {fileID: 6527045419957533333}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -483,6 +483,66 @@ Transform:
   - {fileID: 7936105230813115679}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8339374178936333878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4800811102371222308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 279d92316b0c5454a954615518419c8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  _maxHealth: 100
+  _damagePerSecond: 2
+  _damage: 5
+--- !u!114 &7363324196431688622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4800811102371222308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b733c1e95281bf5479f71fcf7b480938, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallTravel.Scripts.Player.PlayerInput
+--- !u!114 &7600744896056256158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4800811102371222308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c346efe3836209a48ad8a03929c20b18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallTravel.Scripts.Player.PlayerLogic
+  _cameraControl: {fileID: 4327128892938089738}
+--- !u!114 &9024808445100382077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4800811102371222308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c731b6d3e9b14c4aa2847dd952b7747, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallTravel.Scripts.Player.PlayerControll
+  _playerCamera: {fileID: 7784613574417441122}
+  _moveSpeed: 5
+  _sprintMoveSpeed: 3
+  _maxJumpForceSeconds: 1
+  _minJumpForce: 5
+  _maxJumpForce: 7
+  _delayForce: 0.5
+  _groundTag: Ground
 --- !u!54 &4013564283698721042
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -531,65 +591,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.1205
   m_Center: {x: 0.000000007450581, y: 0.0000000037252903, z: 0}
---- !u!114 &8339374178936333878
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4800811102371222308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 279d92316b0c5454a954615518419c8f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  _maxHealth: 100
-  _damagePerSecond: 2
---- !u!114 &7363324196431688622
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4800811102371222308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b733c1e95281bf5479f71fcf7b480938, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BallTravel.Scripts.Player.PlayerInput
---- !u!114 &7600744896056256158
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4800811102371222308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c346efe3836209a48ad8a03929c20b18, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BallTravel.Scripts.Player.PlayerLogic
-  _cameraControl: {fileID: 4327128892938089738}
---- !u!114 &9024808445100382077
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4800811102371222308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c731b6d3e9b14c4aa2847dd952b7747, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BallTravel.Scripts.Player.PlayerControll
-  _playerCamera: {fileID: 7784613574417441122}
-  _moveSpeed: 5
-  _sprintMoveSpeed: 3
-  _maxJumpForceSeconds: 1
-  _minJumpForce: 5
-  _maxJumpForce: 7
-  _delayForce: 0.5
-  _groundTag: Ground
 --- !u!1 &5064612175182864042
 GameObject:
   m_ObjectHideFlags: 0
@@ -755,7 +756,7 @@ Transform:
   m_GameObject: {fileID: 6279831107214839459}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.8386278, y: -0.46, z: 3.7060125}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
