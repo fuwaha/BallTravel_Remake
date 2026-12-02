@@ -11,6 +11,8 @@
 ---
 
 ## unityroom
+unituroom版はチュートリアルステージだけになってます
+
 https://unityroom.com/games/balltravel
 
 ## 操作方法

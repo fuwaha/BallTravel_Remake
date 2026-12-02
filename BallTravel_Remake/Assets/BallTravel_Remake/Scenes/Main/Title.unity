@@ -42679,7 +42679,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &843955462
 Transform:
   m_ObjectHideFlags: 0
@@ -66188,7 +66188,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1372618470}
   m_OnClick:
     m_PersistentCalls:
@@ -75901,7 +75901,7 @@ MonoBehaviour:
     Probability: 50
   m_Method: 1
   m_Space: 0
-  m_Spacing: {x: 1, y: 1}
+  m_Spacing: {x: 2.93, y: 2.93}
   m_Up: 1
   m_Forward: 2
   m_PositionOffset:
