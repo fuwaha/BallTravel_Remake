@@ -12,13 +12,22 @@ namespace BallTravel_Remake.Scripts.UI
         [SerializeField] private Button _resumeButton;
         [Tooltip("タイトルに戻るボタン")]
         [SerializeField] private Button _titleButton;
+        [Tooltip("操作説明を開くボタン")]
+        [SerializeField] private Button _controlsButton;
+        [Tooltip("操作説明のパネル(このスクリプトを付けたオブジェクトとは別のオブジェクトにすること)")]
+        [SerializeField] private GameObject _controlsPanel;
+        [Tooltip("操作説明を閉じるボタン")]
+        [SerializeField] private Button _controlsCloseButton;
 
         void Awake()
         {
             //ボタンはこのUIと一緒に破棄されるため、解除の処理は不要
             _resumeButton.onClick.AddListener(OnClickResume);
             _titleButton.onClick.AddListener(OnClickReturnTitle);
+            _controlsButton.onClick.AddListener(OnClickControls);
+            _controlsCloseButton.onClick.AddListener(OnClickCloseControls);
 
+            _controlsPanel.SetActive(false);
             _pausePanel.SetActive(false);
         }
 
@@ -43,6 +52,7 @@ namespace BallTravel_Remake.Scripts.UI
         //ポーズを解除したときにパネルを非表示にする
         private void HidePause()
         {
+            _controlsPanel.SetActive(false);
             _pausePanel.SetActive(false);
         }
 
@@ -52,12 +62,25 @@ namespace BallTravel_Remake.Scripts.UI
             GameManager.Instance.SwitchPausingFromUI();
         }
 
+        //操作説明ボタン
+        private void OnClickControls()
+        {
+            _controlsPanel.SetActive(true);
+        }
+
+        //操作説明を閉じるボタン
+        private void OnClickCloseControls()
+        {
+            _controlsPanel.SetActive(false);
+        }
+
         //タイトルに戻るボタン
         private void OnClickReturnTitle()
         {
             //連打で何度も呼ばれないようにする
             _resumeButton.interactable = false;
             _titleButton.interactable = false;
+            _controlsButton.interactable = false;
 
             GameManager.Instance.LoadToTitle();
         }

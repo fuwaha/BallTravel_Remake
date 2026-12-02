@@ -47,17 +47,18 @@ namespace BallTravel_Remake.Scripts.Managers
             OnGameOver?.Invoke();
         }
 
-        //ゲームオーバーから直前のチェックポイントでやり直す
-        //GameOverUIのリトライボタンで実行
+        //ゲームオーバー、またはクリアから直前のチェックポイントでやり直す
+        //GameOverUI、ClearUIのリトライボタンで実行
         //フェードで画面が隠れている間に、OnRespawnを購読している側が自分の状態を戻す
         public async void Retry()
         {
-            if (!IsOver) return;
+            if (!IsOver && !IsClear) return;
 
             await _fader.FadeInWithoutLoad();
 
             Cursor.visible = false;
             IsOver = false;
+            IsClear = false;
             OnRespawn?.Invoke();
             //チェックポイントに触れた時点のタイムから再開する
             Timer = _savedTimer;

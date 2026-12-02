@@ -395,10 +395,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: OverlayUI
       objectReference: {fileID: 0}
-    - target: {fileID: 546288930778523773, guid: 31a51d367d059c741a3be8e9ad339e19, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8902013217574736995, guid: 31a51d367d059c741a3be8e9ad339e19, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -594,7 +590,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3094967503388998892, guid: c1675f9576607e74e8800d52768bd64d, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c1675f9576607e74e8800d52768bd64d, type: 3}

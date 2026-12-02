@@ -75901,7 +75901,7 @@ MonoBehaviour:
     Probability: 50
   m_Method: 1
   m_Space: 0
-  m_Spacing: {x: 2, y: 2}
+  m_Spacing: {x: 1, y: 1}
   m_Up: 1
   m_Forward: 2
   m_PositionOffset:
@@ -75962,7 +75962,7 @@ MonoBehaviour:
     - Position:
         x: 0
         y: 0
-        z: 0
+        z: 14.9
       TangentIn:
         x: 0
         y: 0
@@ -75980,7 +75980,7 @@ MonoBehaviour:
     - Position:
         x: 0
         y: 0
-        z: 46.73
+        z: 37.46
       TangentIn:
         x: 0
         y: 0
@@ -103628,6 +103628,22 @@ PrefabInstance:
     - target: {fileID: 1914373802399570763, guid: 3274f693d16efca42ae9f8e9505fae36, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9007000742571552128, guid: 3274f693d16efca42ae9f8e9505fae36, type: 3}
+      propertyPath: m_UiScaleMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9007000742571552128, guid: 3274f693d16efca42ae9f8e9505fae36, type: 3}
+      propertyPath: m_MatchWidthOrHeight
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9007000742571552128, guid: 3274f693d16efca42ae9f8e9505fae36, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 1920
+      objectReference: {fileID: 0}
+    - target: {fileID: 9007000742571552128, guid: 3274f693d16efca42ae9f8e9505fae36, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 1080
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
