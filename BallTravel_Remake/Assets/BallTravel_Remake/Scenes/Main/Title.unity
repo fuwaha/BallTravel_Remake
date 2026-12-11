@@ -15,9 +15,9 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.6666667, g: 0.7019608, b: 0.74509805, a: 1}
+  m_FogColor: {r: 0.97735846, g: 0.63761795, b: 0.29320744, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.013
+  m_FogDensity: 0.044
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: 4e154bf235e41704bbd6bbc6fd6c63f6, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: cede08c9fc471e64884909cd4bbeaf59, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -15236,13 +15236,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 300241760}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06525876, y: -0.704089, z: 0.06525877, w: 0.704089}
-  m_LocalPosition: {x: -8.223, y: 1.811, z: 23.38}
+  m_LocalRotation: {x: -0.048265114, y: -0.7054577, z: -0.04826511, w: 0.7054577}
+  m_LocalPosition: {x: -7.98, y: 0.51, z: 23.38}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 10.591, y: -90, z: 0}
+  m_LocalEulerAnglesHint: {x: -7.828, y: -90, z: 0}
 --- !u!114 &300241764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30286,7 +30286,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 589764985}
   m_OnClick:
     m_PersistentCalls:
@@ -42679,7 +42679,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &843955462
 Transform:
   m_ObjectHideFlags: 0
@@ -66188,7 +66188,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 1372618470}
   m_OnClick:
     m_PersistentCalls:
@@ -75891,17 +75891,9 @@ MonoBehaviour:
     Prefab: {fileID: 5416385782647544749, guid: 9ba3a2ee8cf30554d9283b661910dd42, type: 3}
     probability: 0
     Probability: 10
-  - prefab: {fileID: 0}
-    Prefab: {fileID: 3566028479998287365, guid: 41d7287a884637f42bc2b6cd22e61c88, type: 3}
-    probability: 0
-    Probability: 40
-  - prefab: {fileID: 0}
-    Prefab: {fileID: 4173776720693180444, guid: bbf639fbfebc8e546a39e07524d89696, type: 3}
-    probability: 0
-    Probability: 50
   m_Method: 1
   m_Space: 0
-  m_Spacing: {x: 2.93, y: 2.93}
+  m_Spacing: {x: 1, y: 1}
   m_Up: 1
   m_Forward: 2
   m_PositionOffset:
@@ -78382,13 +78374,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1645824790}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
+  m_LocalRotation: {x: 0.05865451, y: 0.88121396, z: -0.11938708, w: 0.45361692}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+  m_LocalEulerAnglesHint: {x: 15.285, y: 125.485, z: -0.293}
 --- !u!114 &1645824793
 MonoBehaviour:
   m_ObjectHideFlags: 0

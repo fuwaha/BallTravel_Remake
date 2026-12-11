@@ -140,6 +140,7 @@ namespace BallTravel_Remake.Scripts.Managers
             }
 
             Instantiate(prefab);
+            Application.targetFrameRate = 60;
         }
 
         void Awake()

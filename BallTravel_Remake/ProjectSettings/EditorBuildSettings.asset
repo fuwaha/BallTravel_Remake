@@ -11,13 +11,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/BallTravel_Remake/Scenes/Main/InGame_Tutorial.unity
     guid: bd92ad99abbda7c458986dfbcbc7799c
-  - enabled: 0
+  - enabled: 1
     path: Assets/BallTravel_Remake/Scenes/Main/InGame_Stage1.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 0
+  - enabled: 1
     path: Assets/BallTravel_Remake/Scenes/Main/InGame_Stage2.unity
     guid: 9fad4442d6d02f345ad70c7fb6be26ab
-  - enabled: 0
+  - enabled: 1
     path: Assets/BallTravel_Remake/Scenes/Main/InGame_Stage3.unity
     guid: d97cd4f1be0b95c46945ca50ca44c2bc
   m_configObjects:

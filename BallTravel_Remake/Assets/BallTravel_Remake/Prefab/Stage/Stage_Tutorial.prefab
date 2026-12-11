@@ -10022,76 +10022,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 516a5e6b04d8d2b48a9ada8d545a214e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::hari
---- !u!1 &3094967503388998892
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2224243629276937345}
-  - component: {fileID: 7961027981422216826}
-  - component: {fileID: 7017617587902390426}
-  m_Layer: 0
-  m_Name: Goal
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2224243629276937345
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3094967503388998892}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.70710707, z: -0, w: 0.70710653}
-  m_LocalPosition: {x: 8.863, y: 5.485, z: 9.19}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1415977089784901536}
-  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!114 &7961027981422216826
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3094967503388998892}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53408d1fdec17434fae3cc8c981a69be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BallTravel_Remake.Scripts.UI.TypeWriterEffectTrigger
-  _tutorialText: "\u30DC\u30FC\u30EB\u3092\u30B4\u30FC\u30EB\u306B\u30B7\u30E5\u30FC\u30FC\u30FC\u30C3\uFF01\uFF01\uFF01"
-  _showSpeed: 0.09
-  _holdTime: 10
-  _eraseSpeed: 0.05
---- !u!65 &7017617587902390426
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3094967503388998892}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.07, y: 2.73, z: 1.74}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3105947966973796266
 GameObject:
   m_ObjectHideFlags: 0
@@ -12606,7 +12536,6 @@ GameObject:
   - component: {fileID: 1442636005359605296}
   - component: {fileID: 8988958617101238742}
   - component: {fileID: 8182418791714835660}
-  - component: {fileID: 7966636115297111648}
   m_Layer: 5
   m_Name: TutorialCanvas
   m_TagString: Untagged
@@ -12693,23 +12622,6 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 0
---- !u!114 &7966636115297111648
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4284732575712487178}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
-  m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 0
-  m_BlockingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!1 &4413901477470799931
 GameObject:
   m_ObjectHideFlags: 0
@@ -13483,7 +13395,6 @@ Transform:
   - {fileID: 8892956764387296377}
   - {fileID: 7302414511811906363}
   - {fileID: 785335408802121516}
-  - {fileID: 2224243629276937345}
   m_Father: {fileID: 5251648407959815429}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4937269821542220691

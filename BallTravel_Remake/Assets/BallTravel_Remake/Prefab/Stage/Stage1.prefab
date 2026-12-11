@@ -215482,6 +215482,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 5124051916007598925, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5125338727320925054, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
       propertyPath: m_Layer
       value: 3

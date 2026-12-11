@@ -51,6 +51,8 @@ namespace BallTravel_Remake.Scripts.Player
             GameManager.Instance.OnGameClear -= DisablePlayerInput;
             GameManager.Instance.OnRespawn -= EnablePlayerInput;
 
+            //Disposeだけだと有効のまま残り警告が出るため、先に無効にする
+            _actions?.Disable();
             _actions?.Dispose();
         }
 

@@ -26,12 +26,41 @@ namespace BallTravel_Remake.Scripts.UI
         {
             GameManager.Instance.OnGameClear += StopAndClear;
             GameManager.Instance.OnGameOver += StopAndClear;
+            GameManager.Instance.OnPausing += HideText;
+            GameManager.Instance.OnExitPause += ShowHiddenText;
         }
 
         void OnDestroy()
         {
             GameManager.Instance.OnGameClear -= StopAndClear;
             GameManager.Instance.OnGameOver -= StopAndClear;
+            GameManager.Instance.OnPausing -= HideText;
+            GameManager.Instance.OnExitPause -= ShowHiddenText;
+        }
+
+        //ポーズ中は文章を一時的に見えなくする(中身は残しておき、解除したら続きから表示する)
+        private void HideText()
+        {
+            _tutorialUI.enabled = false;
+        }
+
+        //ポーズ解除で文章を再表示する
+        private void ShowHiddenText()
+        {
+            _tutorialUI.enabled = true;
+        }
+
+        //指定秒数待つ。ポーズ中は時間を進めないので、表示・待機・消去が一時停止する
+        private async UniTask WaitWithoutPause(float seconds, CancellationToken token)
+        {
+            float elapsed = 0f;
+            while (elapsed < seconds)
+            {
+                await UniTask.Yield(PlayerLoopTiming.Update, token);
+                if (GameManager.Instance.IsPause) continue;
+
+                elapsed += Time.deltaTime;
+            }
         }
 
         //表示中の処理を中断してテキストを空にする
@@ -72,18 +101,18 @@ namespace BallTravel_Remake.Scripts.UI
                         _tutorialUI.text += uiText[i];
                     }
 
-                    await UniTask.Delay(TimeSpan.FromSeconds(showSpeed), cancellationToken: token);
+                    await WaitWithoutPause(showSpeed, token);
                 }
 
                 //しばらくそのまま
-                await UniTask.Delay(TimeSpan.FromSeconds(holdTime), cancellationToken: token);
+                await WaitWithoutPause(holdTime, token);
 
                 //末尾から一文字ずつ消す
                 string shownText = _tutorialUI.text;
                 for (int i = shownText.Length - 1; i >= 0; i--)
                 {
                     _tutorialUI.text = shownText.Substring(0, i);
-                    await UniTask.Delay(TimeSpan.FromSeconds(eraseSpeed), cancellationToken: token);
+                    await WaitWithoutPause(eraseSpeed, token);
                 }
             }
             finally
