@@ -65,8 +65,6 @@ namespace BallTravel_Remake.Scripts.UI
             SetPanelVisible(_optionPanel, false);
             SetPanelVisible(_mainPanel, true);
             _currentPanel = _mainPanel;
-
-            PlayLogoIntro();
         }
 
         void OnDestroy()
@@ -152,17 +150,5 @@ namespace BallTravel_Remake.Scripts.UI
 
         //---------------演出-----------------//
         //ロゴをバウンドさせて登場させ、そのあとゆるく上下に揺らす
-        private void PlayLogoIntro()
-        {
-            Vector2 basePosition = _logo.anchoredPosition;
-            _logo.localScale = Vector3.zero;
-
-            var sequence = DOTween.Sequence();
-            sequence.Append(_logo.DOScale(1f, 0.7f).SetEase(Ease.OutBack));
-            sequence.Append(_logo.DOAnchorPosY(basePosition.y + 14f, 1.6f)
-                .SetEase(Ease.InOutSine)
-                .SetLoops(-1, LoopType.Yoyo));
-            sequence.SetTarget(_logo);
-        }
     }
 }

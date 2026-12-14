@@ -18,7 +18,9 @@ namespace BallTravel_Remake.Tools
         private static readonly Color ORANGE = new Color(1f, 0.58f, 0.18f);
         private static readonly Color PANEL_WHITE = new Color(1f, 1f, 1f, 0.92f);
         private static readonly Color TEXT_DARK = new Color(0.28f, 0.2f, 0.14f);
-        private static readonly Color DIM = new Color(0f, 0f, 0f, 0.5f);
+        private static readonly Color BUTTON_NORMAL = new Color(1f, 1f, 1f, 0.6f);
+        private static readonly Color BUTTON_PRIMARY = new Color(1f, 0.58f, 0.18f, 0.7f);
+        private static readonly Color DIM =new Color(0f, 0f, 0f, 0.5f);
 
         private static TMP_FontAsset _font;
         private static Sprite _roundSprite;
@@ -58,7 +60,7 @@ namespace BallTravel_Remake.Tools
             rank.fontStyle = FontStyles.Bold;
             SetAnchored(rank.rectTransform, new Vector2(800, 140), new Vector2(0, -60));
 
-            var retry = CreateButton(box, "Retry", "リトライ", new Vector2(360, 100), 46, ORANGE, Color.white);
+            var retry = CreateButton(box, "Retry", "リトライ", new Vector2(360, 100), 46, BUTTON_PRIMARY, Color.white);
             SetAnchored((RectTransform)retry.transform, new Vector2(360, 100), new Vector2(-210, -280));
             var title = CreateButton(box, "Title", "タイトルに戻る", new Vector2(360, 100), 42);
             SetAnchored((RectTransform)title.transform, new Vector2(360, 100), new Vector2(210, -280));
@@ -79,7 +81,7 @@ namespace BallTravel_Remake.Tools
             var box = CreateBox(panel, new Vector2(900, 560));
             CreateHeading(box, "GAME OVER");
 
-            var retry = CreateButton(box, "Retry", "リトライ", new Vector2(360, 100), 46, ORANGE, Color.white);
+            var retry = CreateButton(box, "Retry", "リトライ", new Vector2(360, 100), 46, BUTTON_PRIMARY, Color.white);
             SetAnchored((RectTransform)retry.transform, new Vector2(360, 100), new Vector2(-210, -100));
             var title = CreateButton(box, "Title", "タイトルに戻る", new Vector2(360, 100), 42);
             SetAnchored((RectTransform)title.transform, new Vector2(360, 100), new Vector2(210, -100));
@@ -98,7 +100,7 @@ namespace BallTravel_Remake.Tools
             var box = CreateBox(panel, new Vector2(900, 760));
             CreateHeading(box, "PAUSE");
 
-            var resume = CreateButton(box, "Resume", "ゲームに戻る", new Vector2(560, 100), 46, ORANGE, Color.white);
+            var resume = CreateButton(box, "Resume", "ゲームに戻る", new Vector2(560, 100), 46, BUTTON_PRIMARY, Color.white);
             SetAnchored((RectTransform)resume.transform, new Vector2(560, 100), new Vector2(0, 90));
             var controls = CreateButton(box, "Controls", "操作説明", new Vector2(560, 100), 44);
             SetAnchored((RectTransform)controls.transform, new Vector2(560, 100), new Vector2(0, -50));
@@ -171,7 +173,7 @@ namespace BallTravel_Remake.Tools
         private static Button CreateButton(Transform parent, string name, string label, Vector2 size, float fontSize,
             Color? background = null, Color? textColor = null)
         {
-            var image = CreateImage(parent, name, background ?? PANEL_WHITE, _roundSprite);
+            var image = CreateImage(parent, name, background ?? BUTTON_NORMAL, _roundSprite);
             image.type = Image.Type.Sliced;
             image.raycastTarget = true;
             image.rectTransform.sizeDelta = size;

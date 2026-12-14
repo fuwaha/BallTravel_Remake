@@ -1,5 +1,6 @@
 using UnityEngine;
 using Cysharp.Threading.Tasks;
+using BallTravel_Remake.Scripts.Managers;
 
 namespace BallTravel.Remake.scripts.stage.gimmick
 {
@@ -9,6 +10,36 @@ namespace BallTravel.Remake.scripts.stage.gimmick
 
         //無効にするまでの1フレームの間に、もう一度判定されないようにする
         private bool _isCleared = false;
+        //チェックポイントに触れた時点で入っていたら、リトライしても戻さない
+        private bool _isClearedConfirmed = false;
+
+        private void Start()
+        {
+            GameManager.Instance.OnCheckPointReached += ConfirmCleared;
+            GameManager.Instance.OnRespawn += ResetCleared;
+        }
+
+        private void OnDestroy()
+        {
+            GameManager.Instance.OnCheckPointReached -= ConfirmCleared;
+            GameManager.Instance.OnRespawn -= ResetCleared;
+        }
+
+        //チェックポイントに触れたとき: もう入っていたら確定する
+        private void ConfirmCleared()
+        {
+            if (!_isCleared) return;
+            _isClearedConfirmed = true;
+        }
+
+        //リトライ時: チェックポイント以降に入ったネットだけ未達成に戻す(幕が開いたあとは戻さない)
+        private void ResetCleared()
+        {
+            if (_isClearedConfirmed) return;
+            if (_curtainOpenAnim.IsOpened) return;
+            _isCleared = false;
+            GetComponent<SphereCollider>().enabled = true;
+        }
 
         private void OnTriggerEnter(Collider other)
         {

@@ -105,10 +105,6 @@ namespace BallTravel_Remake.Scripts.Player
         /// 
         public void Move(Vector2 vectorXZ, bool isMoving)
         {
-            if (GameManager.Instance.IsPause) return;
-            if (GameManager.Instance.IsOver) return;
-            if (GameManager.Instance.IsClear) return;
-
             //入力がない場合は徐々に減速させる
             if (isMoving == false)
             {
@@ -151,10 +147,69 @@ namespace BallTravel_Remake.Scripts.Player
         public event Action OnJumpForceReset;
         public void Jump(bool isJumpPressed, bool isHangInPressed)
         {
-            if (GameManager.Instance.IsPause) return;
-            if (GameManager.Instance.IsOver) return;
-            if (GameManager.Instance.IsClear) return;
+            if (!IsGrounded())
+            {
+                OnJumpForceReset?.Invoke();
+                _currentJumpForce = _minJumpForce;
+                return;
+            }
+            if (!isJumpPressed)
+            {
+                _currentJumpForce = _minJumpForce;
+                _isNormalJumping = true;
+            }
 
+            //踏ん張り + ジャンプボタンを押している場合は力をためる
+            if (isJumpPressed)
+            {
+                if (isHangInPressed)
+                {
+                    _currentJumpForce += _addJumpForceFromSeconds * Time.deltaTime;
+                    _currentJumpForce = Mathf.Clamp(_currentJumpForce, _minJumpForce, _maxJumpForce);
+                    OnJumpForceChanged?.Invoke(CommonMethod.ParsePercent(_currentJumpForce, _minJumpForce, _maxJumpForce));
+                    return;
+                }
+
+                _rb.AddForce(Vector3.up * _currentJumpForce, ForceMode.Impulse);
+                _currentJumpForce = _minJumpForce;
+                OnJumpForceReset?.Invoke();
+
+                return;
+            }
+            else if(isHangInPressed)
+            {
+                _rb.AddForce(Vector3.up * _currentJumpForce, ForceMode.Impulse);
+                _currentJumpForce = _minJumpForce;
+                OnJumpForceReset?.Invoke();
+            }
+
+            //ジャンプボタンのみ押した場合はそのままジャンプ
+            //踏ん張り + ジャンプボタンを押している場合は力をためる
+            // if (isJumpPressed && isHangInPressed)
+            // {
+            //     _isNormalJumping = false;
+            //     _currentJumpForce += _addJumpForceFromSeconds * Time.deltaTime;
+            //     _currentJumpForce = Mathf.Clamp(_currentJumpForce, _minJumpForce, _maxJumpForce);
+            //     OnJumpForceChanged?.Invoke(CommonMethod.ParsePercent(_currentJumpForce, _minJumpForce, _maxJumpForce));
+            //     return;
+            // }
+            // else if (!isJumpPressed && !_isNormalJumping)
+            // {
+            //     //ジャンプボタンを離したらジャンプ力を適用してジャンプ
+            //     return;
+            // }
+            // else if (isJumpPressed && !isHangInPressed && !_isNormalJumping)
+            // {
+            //     //途中でHangInを離した場合はジャンプ力をリセット
+            //     _currentJumpForce = _minJumpForce;
+            //     OnJumpForceReset?.Invoke();
+            // }
+
+
+        }
+
+        private bool IsGrounded()
+        {
             Physics.Raycast
             (
                 transform.position,
@@ -164,52 +219,11 @@ namespace BallTravel_Remake.Scripts.Player
             );
             bool isGrounded = false;
 
+            //接地判定をタグでしている
             if (hitInfo.collider != null)
                 isGrounded = hitInfo.collider.CompareTag(_groundTag);
 
-            if (!isGrounded)
-            {
-                OnJumpForceReset?.Invoke();
-                return;
-            }
-            if (!isJumpPressed && !isHangInPressed)
-            {
-                _currentJumpForce = _minJumpForce;
-                _isNormalJumping = true;
-                return;
-            }
-
-            //踏ん張り + ジャンプボタンを押している場合は力をためる
-            if (isJumpPressed && isHangInPressed)
-            {
-                _isNormalJumping = false;
-                _currentJumpForce += _addJumpForceFromSeconds * Time.deltaTime;
-                _currentJumpForce = Mathf.Clamp(_currentJumpForce, _minJumpForce, _maxJumpForce);
-                OnJumpForceChanged?.Invoke(CommonMethod.ParsePercent(_currentJumpForce, _minJumpForce, _maxJumpForce));
-                return;
-            }
-            else if (!isJumpPressed && !_isNormalJumping)
-            {
-                //ジャンプボタンを離したらジャンプ力を適用してジャンプ
-                _rb.AddForce(Vector3.up * _currentJumpForce, ForceMode.Impulse);
-                _currentJumpForce = 0f;
-                OnJumpForceReset?.Invoke();
-                return;
-            }
-            else if (isJumpPressed && !isHangInPressed && !_isNormalJumping)
-            {
-                //途中でHangInを離した場合はジャンプ力をリセット
-                _currentJumpForce = _minJumpForce;
-                OnJumpForceReset?.Invoke();
-            }
-
-            //ジャンプボタンのみ押した場合はそのままジャンプ
-            if (isJumpPressed && _isNormalJumping)
-            {
-                _currentJumpForce = _minJumpForce;
-                _rb.AddForce(Vector3.up * _currentJumpForce, ForceMode.Impulse);
-                _isNormalJumping = false;
-            }
+            return isGrounded;
         }
 
         public void SwitchPause(bool pause)

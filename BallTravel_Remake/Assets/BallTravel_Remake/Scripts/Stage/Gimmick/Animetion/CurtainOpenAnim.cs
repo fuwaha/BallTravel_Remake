@@ -1,6 +1,6 @@
-using System;
 using UnityEngine;
 using DG.Tweening;
+using BallTravel_Remake.Scripts.Managers;
 
 
 namespace BallTravel.Remake.scripts.stage.gimmick
@@ -13,19 +13,51 @@ namespace BallTravel.Remake.scripts.stage.gimmick
         [SerializeField] private float _openDuration = 1f;
         [SerializeField] private float _openDistance = 5f;
 
+        [Tooltip("幕を開くのに必要なゴールネットの数")]
+        [SerializeField] private int _requiredCount = 4;
+
         private int _completeCount = 0;
-        private const int LANE_COUNT = 3; // クリアする必要のあるレーンの数
+        //チェックポイントに触れた時点のカウント(リトライ時にここへ戻す)
+        private int _savedCount = 0;
+
+        //幕が開き始めたらtrue。開いたあとはリトライしてもネットを戻さない(Clearが見る)
+        public bool IsOpened { get; private set; } = false;
+
+        private void Start()
+        {
+            GameManager.Instance.OnCheckPointReached += SaveCount;
+            GameManager.Instance.OnRespawn += RestoreCount;
+        }
+
+        private void OnDestroy()
+        {
+            GameManager.Instance.OnCheckPointReached -= SaveCount;
+            GameManager.Instance.OnRespawn -= RestoreCount;
+        }
+
+        private void SaveCount()
+        {
+            _savedCount = _completeCount;
+        }
+
+        //リトライ時: 幕が開いていなければ、チェックポイント以降に入ったネットの分を戻す
+        private void RestoreCount()
+        {
+            if (IsOpened) return;
+            _completeCount = _savedCount;
+        }
 
         public void CompleteLane()
         {
             _completeCount++;
             Debug.Log(_completeCount);
-            if (_completeCount >= LANE_COUNT)
+            if (_completeCount >= _requiredCount)
                 OpenCurtain();
         }
 
         private void OpenCurtain()
         {
+            IsOpened = true;
             // 左右の幕を開くアニメーション
             // アニメーションが終わったら両方のカーテンを非表示にする
             DOTween.Sequence()

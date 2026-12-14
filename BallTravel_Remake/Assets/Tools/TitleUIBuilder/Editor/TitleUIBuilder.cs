@@ -24,6 +24,8 @@ namespace BallTravel_Remake.Tools
         private static readonly Color ORANGE = new Color(1f, 0.58f, 0.18f);
         private static readonly Color PANEL_WHITE = new Color(1f, 1f, 1f, 0.88f);
         private static readonly Color TEXT_DARK = new Color(0.28f, 0.2f, 0.14f);
+        private static readonly Color BUTTON_NORMAL = new Color(1f, 1f, 1f, 0.6f);
+        private static readonly Color BUTTON_PRIMARY = new Color(1f, 0.58f, 0.18f, 0.7f);
 
         private static TMP_FontAsset _font;
         private static Sprite _roundSprite;
@@ -75,7 +77,7 @@ namespace BallTravel_Remake.Tools
 
             var logo = CreateLogo(main.transform);
             var menu = CreateMenuColumn(main.transform);
-            var startButton = CreateButton(menu, "StartButton", "ゲームスタート", new Vector2(520, 100), 48, ORANGE, Color.white);
+            var startButton = CreateButton(menu, "StartButton", "ゲームスタート", new Vector2(520, 100), 48, BUTTON_PRIMARY, Color.white);
             var controlButton = CreateButton(menu, "ControlButton", "操作説明", new Vector2(520, 100), 44);
             var optionButton = CreateButton(menu, "OptionButton", "設定", new Vector2(520, 100), 44);
             var quitButton = CreateButton(menu, "QuitButton", "終了", new Vector2(520, 100), 44);
@@ -362,7 +364,7 @@ namespace BallTravel_Remake.Tools
         private static Button CreateButton(Transform parent, string name, string label, Vector2 size, float fontSize,
             Color? background = null, Color? textColor = null)
         {
-            var image = CreateImage(parent, name, background ?? PANEL_WHITE, _roundSprite);
+            var image = CreateImage(parent, name, background ?? BUTTON_NORMAL, _roundSprite);
             image.type = Image.Type.Sliced;
             image.raycastTarget = true;
             image.rectTransform.sizeDelta = size;
