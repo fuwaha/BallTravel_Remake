@@ -20,6 +20,8 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
         [Header("オン/オフ")]
         [Tooltip("オン/オフを繰り返すか。オフなら回りっぱなし")]
         [SerializeField] private bool _isCycle = true;
+        [Tooltip("サイクルがオンの場合、オンスタートかどうか、trueならオンスタート、falseならオフスタート")]
+        [SerializeField] private bool _isOnStart = true;
         [Tooltip("風が吹いている秒数")]
         [SerializeField] private float _onDuration = 3f;
         [Tooltip("風が止まっている秒数")]
@@ -63,12 +65,12 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
 
         void Awake()
         {
+            if (_isCycle)
+                _isWindOn = _isOnStart;
+
             _windArea = GetComponent<BoxCollider>();
             _windArea.isTrigger = true;
             _farZ = _windArea.center.z + _windArea.size.z * 0.5f;
-
-            //最初はいきなり全力で吹いている
-            _power = 1f;
 
             SetupWindEffect();
         }
