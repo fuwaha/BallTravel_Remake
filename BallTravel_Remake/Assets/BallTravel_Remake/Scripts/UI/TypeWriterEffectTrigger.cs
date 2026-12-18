@@ -1,5 +1,6 @@
 using UnityEngine;
 using Cysharp.Threading.Tasks;
+using BallTravel_Remake.Scripts.Player;
 
 namespace BallTravel_Remake.Scripts.UI
 {
@@ -23,7 +24,7 @@ namespace BallTravel_Remake.Scripts.UI
         {
             if (TypeWriterEffect.Instance == null) return;
 
-            if (other.CompareTag("Player"))
+            if (other.TryGetComponent<PlayerControl>(out _))
             {
 
                 TypeWriterEffect.Instance.ShowText(

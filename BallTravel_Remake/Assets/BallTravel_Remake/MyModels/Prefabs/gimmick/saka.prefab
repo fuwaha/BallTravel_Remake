@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 7813671447534264489}
   - component: {fileID: 5409387969686726585}
   - component: {fileID: 5830625102924175679}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: saka
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

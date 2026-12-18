@@ -1,7 +1,7 @@
-using System;
 using BallTravel_Remake.Scripts.Player;
 using BallTravel_Remake.Scripts.Managers;
 using UnityEngine;
+using UnityEngine.Events;
 using DG.Tweening;
 
 namespace BallTravel_Remake.Scripts.Stage.Gimmick
@@ -11,8 +11,8 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
         [SerializeField] private Transform _spawnPoint;
         [SerializeField] private Transform _nuno;
 
-        //プレイヤーが触れたときに発行するイベント(RiseGroundなどが購読する)
-        public event Action OnPassed;
+        [Tooltip("プレイヤーが触れたときに呼ぶ処理(RiseGround.Rise()など)")]
+        [SerializeField] private UnityEvent _onPassed;
 
         void OnTriggerEnter(Collider other)
         {
@@ -20,7 +20,7 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
             {
                 playerControl.SetNewRespawnTransform(_spawnPoint);
                 _nuno.DOLocalMoveY(0f, 1f);
-                OnPassed?.Invoke();
+                _onPassed?.Invoke();
                 GameManager.Instance.ReachCheckPoint();
                 Destroy(this);
                 Destroy(GetComponent<BoxCollider>());

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
-using BallTravel.Remake.scripts.stage.gimmick;
+using BallTravel_Remake.Scripts.Stage.Gimmick;
 
 namespace BallTravel_Remake.Tools
 {

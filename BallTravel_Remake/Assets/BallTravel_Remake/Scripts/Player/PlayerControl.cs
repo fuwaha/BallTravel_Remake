@@ -20,7 +20,8 @@ namespace BallTravel_Remake.Scripts.Player
         [SerializeField] private float _maxJumpForce = 8f;
         [Tooltip("入力がない場合、徐々に速度を減衰させる力の大きさ")]
         [SerializeField] private float _delayForce = 10f;
-        [SerializeField] private String _groundTag;
+        [Tooltip("接地判定の対象にするレイヤー")]
+        [SerializeField] private LayerMask _groundLayer;
         //リスポーンするときの位置と向きを保存しておく変数
         //Transformのまま持つと、初期値がプレイヤー自身を指して一緒に動いてしまうため、値で保存する
         private Vector3 _respawnPosition;
@@ -146,7 +147,7 @@ namespace BallTravel_Remake.Scripts.Player
         private bool _isCharging = false;
         //ジャンプ直後は地面から離れても接地判定が数フレーム残り、AddForceが重なって高く飛んでしまう
         //そのため、ジャンプしてからこの秒数の間は接地していない扱いにする
-        private const float JUMP_IGNORE_GROUND_SECONDS = 0.1f;
+        private const float JUMP_IGNORE_GROUND_SECONDS = 1f;
         //最後にジャンプした時刻(最初はジャンプ済みと判定されないよう十分小さい値にしておく)
         private float _lastJumpTime = float.NegativeInfinity;
         public event Action<float> OnJumpForceChanged;
@@ -198,20 +199,14 @@ namespace BallTravel_Remake.Scripts.Player
             //ジャンプ直後は接地判定を無視する
             if (Time.time - _lastJumpTime < JUMP_IGNORE_GROUND_SECONDS) return false;
 
-            Physics.Raycast
+            //接地判定をレイヤーでしている
+            return Physics.Raycast
             (
                 transform.position,
                 Vector3.down,
-                out RaycastHit hitInfo,
-                0.4f
+                0.4f,
+                _groundLayer
             );
-            bool isGrounded = false;
-
-            //接地判定をタグでしている
-            if (hitInfo.collider != null)
-                isGrounded = hitInfo.collider.CompareTag(_groundTag);
-
-            return isGrounded;
         }
 
         public void SwitchPause(bool pause)

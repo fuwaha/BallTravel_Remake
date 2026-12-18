@@ -4890,7 +4890,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 4.980579}
+  m_Size: {x: 1.5, y: 1.5, z: 4.980579}
   m_Center: {x: 0, y: 0, z: 1.9902899}
 --- !u!114 &7896661517375804718
 MonoBehaviour:
@@ -4908,6 +4908,7 @@ MonoBehaviour:
   _isFalloff: 1
   _farForceRate: 0.3
   _isCycle: 1
+  _isOnStart: 1
   _onDuration: 3
   _offDuration: 2
   _powerChangeDuration: 0.5

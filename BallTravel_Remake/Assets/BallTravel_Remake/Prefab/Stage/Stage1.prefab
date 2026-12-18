@@ -106,7 +106,7 @@ GameObject:
   - component: {fileID: 2264677050026079344}
   m_Layer: 0
   m_Name: tramporine
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -234,7 +234,7 @@ GameObject:
   - component: {fileID: 8366702752365919975}
   - component: {fileID: 4031870418749795602}
   - component: {fileID: 3353421513176303273}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Carousel
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -404,7 +404,7 @@ GameObject:
   - component: {fileID: 4735875455451190848}
   - component: {fileID: 8163450373515893236}
   - component: {fileID: 7957285143297603062}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Collider (1)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -563,7 +563,7 @@ GameObject:
   - component: {fileID: 2706552606960957486}
   m_Layer: 3
   m_Name: Ground
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -641,7 +641,7 @@ GameObject:
   - component: {fileID: 3391587867324646423}
   m_Layer: 0
   m_Name: tramporine (1)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -948,18 +948,18 @@ MonoBehaviour:
   - prefab: {fileID: 0}
     Prefab: {fileID: 5416385782647544749, guid: 9ba3a2ee8cf30554d9283b661910dd42, type: 3}
     probability: 0
-    Probability: 40
+    Probability: 10
   - prefab: {fileID: 0}
     Prefab: {fileID: 3566028479998287365, guid: 41d7287a884637f42bc2b6cd22e61c88, type: 3}
     probability: 0
-    Probability: 30
+    Probability: 40
   - prefab: {fileID: 0}
     Prefab: {fileID: 4173776720693180444, guid: bbf639fbfebc8e546a39e07524d89696, type: 3}
     probability: 0
-    Probability: 10
+    Probability: 50
   m_Method: 1
   m_Space: 0
-  m_Spacing: {x: 1, y: 1}
+  m_Spacing: {x: 2, y: 2}
   m_Up: 1
   m_Forward: 2
   m_PositionOffset:
@@ -1793,9 +1793,9 @@ GameObject:
   - component: {fileID: 9218565800913746482}
   - component: {fileID: 4403053816501311640}
   - component: {fileID: 3133793799531925804}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: bench
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1962,7 +1962,7 @@ GameObject:
   - component: {fileID: 6637207710883282155}
   m_Layer: 0
   m_Name: tramporine (5)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2304,7 +2304,7 @@ GameObject:
   - component: {fileID: 189694572686171771}
   m_Layer: 0
   m_Name: tramporine (2)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2772,9 +2772,9 @@ GameObject:
   - component: {fileID: 9222517475450504276}
   - component: {fileID: 992580691840163617}
   - component: {fileID: 4961225890226045314}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slider
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2911,7 +2911,7 @@ GameObject:
   - component: {fileID: 3220402748817950873}
   m_Layer: 0
   m_Name: tramporine (4)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3108,7 +3108,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02ffc5bfa8b7cc145959683a92e46d11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallTravel_Remake.Scripts.Stage.Gimmick.RiseGround
-  _checkPoint: {fileID: 1303817324183951085}
   _riseHeight: 5
   _riseDuration: 1.5
   _riseEase: 9
@@ -3230,7 +3229,7 @@ GameObject:
   - component: {fileID: 4276334138746915258}
   m_Layer: 0
   m_Name: tramporine (3)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3567,7 +3566,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7379474564188556634}
   - component: {fileID: 3117178172222451378}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3657,7 +3656,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02ffc5bfa8b7cc145959683a92e46d11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallTravel_Remake.Scripts.Stage.Gimmick.RiseGround
-  _checkPoint: {fileID: 8918024639051092559}
   _riseHeight: 5
   _riseDuration: 1.5
   _riseEase: 9
@@ -3674,9 +3672,9 @@ GameObject:
   - component: {fileID: 5798716583600425943}
   - component: {fileID: 8906856239576660129}
   - component: {fileID: 2909336027750451803}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: bench (1)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3936,7 +3934,7 @@ MonoBehaviour:
     Probability: 50
   m_Method: 1
   m_Space: 0
-  m_Spacing: {x: 1, y: 1}
+  m_Spacing: {x: 2, y: 2}
   m_Up: 1
   m_Forward: 2
   m_PositionOffset:
@@ -4107,7 +4105,7 @@ MonoBehaviour:
     Probability: 50
   m_Method: 1
   m_Space: 0
-  m_Spacing: {x: 1, y: 1}
+  m_Spacing: {x: 2, y: 2}
   m_Up: 1
   m_Forward: 2
   m_PositionOffset:
@@ -4329,18 +4327,18 @@ MonoBehaviour:
   - prefab: {fileID: 0}
     Prefab: {fileID: 5416385782647544749, guid: 9ba3a2ee8cf30554d9283b661910dd42, type: 3}
     probability: 0
-    Probability: 40
+    Probability: 10
   - prefab: {fileID: 0}
     Prefab: {fileID: 3566028479998287365, guid: 41d7287a884637f42bc2b6cd22e61c88, type: 3}
     probability: 0
-    Probability: 30
+    Probability: 40
   - prefab: {fileID: 0}
     Prefab: {fileID: 4173776720693180444, guid: bbf639fbfebc8e546a39e07524d89696, type: 3}
     probability: 0
-    Probability: 10
+    Probability: 50
   m_Method: 1
   m_Space: 0
-  m_Spacing: {x: 1, y: 1}
+  m_Spacing: {x: 2, y: 2}
   m_Up: 1
   m_Forward: 2
   m_PositionOffset:
@@ -36745,6 +36743,34 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7798238711640106681}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Rise
+      objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: BallTravel_Remake.Scripts.Stage.Gimmick.RiseGround, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4608710952302959884, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -36810,17 +36836,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
---- !u!114 &1303817324183951085 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
-  m_PrefabInstance: {fileID: 703163441972077575}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e18b1a2e39eb5d24aa85dbd6be2b1737, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CheckPoint
 --- !u!4 &6237628958777028065 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6868729478517967334, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
@@ -41283,11 +41298,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1243547276285556212, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
       propertyPath: m_Layer
-      value: 3
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 1243547276285556212, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
       propertyPath: m_TagString
-      value: Ground
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 1243547276285556212, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -201992,11 +202007,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1243547276285556212, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
       propertyPath: m_Layer
-      value: 3
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 1243547276285556212, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
       propertyPath: m_TagString
-      value: Ground
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 1243547276285556212, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -261946,6 +261961,34 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3645478828961138180}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Rise
+      objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: BallTravel_Remake.Scripts.Stage.Gimmick.RiseGround, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
+      propertyPath: _onPassed.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4608710952302959884, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -262016,17 +262059,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6868729478517967334, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
   m_PrefabInstance: {fileID: 6924572184906506405}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8918024639051092559 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2006975536705139434, guid: e7cd4885c7a672241a646546917fe8e4, type: 3}
-  m_PrefabInstance: {fileID: 6924572184906506405}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e18b1a2e39eb5d24aa85dbd6be2b1737, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CheckPoint
 --- !u!1001 &7113179224821141634
 PrefabInstance:
   m_ObjectHideFlags: 0

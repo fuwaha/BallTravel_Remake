@@ -23,15 +23,15 @@ namespace BallTravel_Remake.Scripts.UI
         //端で止まる時間
         private const float WAIT_DURATION = 1f;
 
-        private const string MODEL_NAME = "Model";
+        [Tooltip("転がして回転させるボールのモデル(子オブジェクト)")]
+        [SerializeField] private Transform _model;
 
         private Sequence _sequence;
 
         void Start()
         {
-            var model = transform.Find(MODEL_NAME);
             //地面に接するように、ボールの半径(メッシュの大きさ)を高さにする
-            float radius = model.GetComponentInChildren<Renderer>().bounds.extents.y;
+            float radius = _model.GetComponentInChildren<Renderer>().bounds.extents.y;
             transform.position = new Vector3(ROLL_X, radius, LEFT_Z);
 
             //転がった距離÷半径が回転角(ラジアン)。+Z方向に転がるときはX軸まわりにプラスの向きに回る
@@ -42,13 +42,13 @@ namespace BallTravel_Remake.Scripts.UI
 
             //左→右
             _sequence.Append(transform.DOMoveZ(RIGHT_Z, FORWARD_DURATION).SetEase(Ease.Linear));
-            _sequence.Join(model.DOLocalRotate(new Vector3(rollAngle, 0f, 0f), FORWARD_DURATION, RotateMode.LocalAxisAdd)
+            _sequence.Join(_model.DOLocalRotate(new Vector3(rollAngle, 0f, 0f), FORWARD_DURATION, RotateMode.LocalAxisAdd)
                 .SetEase(Ease.Linear));
             _sequence.AppendInterval(WAIT_DURATION);
 
             //右→左(跳ねながら)
             _sequence.Append(transform.DOMoveZ(LEFT_Z, RETURN_DURATION).SetEase(Ease.Linear));
-            _sequence.Join(model.DOLocalRotate(new Vector3(-rollAngle, 0f, 0f), RETURN_DURATION, RotateMode.LocalAxisAdd)
+            _sequence.Join(_model.DOLocalRotate(new Vector3(-rollAngle, 0f, 0f), RETURN_DURATION, RotateMode.LocalAxisAdd)
                 .SetEase(Ease.Linear));
             _sequence.Join(CreateHops(radius));
             _sequence.AppendInterval(WAIT_DURATION);

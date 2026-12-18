@@ -457,7 +457,7 @@ GameObject:
   - component: {fileID: 6527045419957533333}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -542,7 +542,9 @@ MonoBehaviour:
   _minJumpForce: 5
   _maxJumpForce: 7
   _delayForce: 0.5
-  _groundTag: Ground
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!54 &4013564283698721042
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1179,7 +1181,7 @@ MonoBehaviour:
   _maxPitch: 70
   _obstacleLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 72
   _cameraRadius: 0.2
 --- !u!20 &7784613574417441122
 Camera:

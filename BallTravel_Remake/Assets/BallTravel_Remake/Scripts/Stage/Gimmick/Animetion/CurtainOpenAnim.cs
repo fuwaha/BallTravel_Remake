@@ -3,7 +3,7 @@ using DG.Tweening;
 using BallTravel_Remake.Scripts.Managers;
 
 
-namespace BallTravel.Remake.scripts.stage.gimmick
+namespace BallTravel_Remake.Scripts.Stage.Gimmick
 {
     public class CurtainOpenAnim : MonoBehaviour
     {

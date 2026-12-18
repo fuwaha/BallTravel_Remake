@@ -1,5 +1,6 @@
 using UnityEngine;
 using BallTravel_Remake.Scripts.Managers;
+using BallTravel_Remake.Scripts.Player;
 
 namespace BallTravel_Remake.Scripts.Stage.Gimmick
 {
@@ -7,7 +8,7 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
     {
         private void OnTriggerEnter(Collider other)
         {
-            if (other.CompareTag("Player"))
+            if (other.TryGetComponent<PlayerControl>(out _))
             {
                 GameManager.Instance.ClearGame();
             }

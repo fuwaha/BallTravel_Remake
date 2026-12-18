@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 7929345163462465300}
   - component: {fileID: 24754290008201698}
   - component: {fileID: 9016612974633588221}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Stairs_200x100x200_Prefab
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -1425,9 +1425,9 @@ GameObject:
   - component: {fileID: 2442647977474360253}
   - component: {fileID: 5085134521810328448}
   - component: {fileID: 6257884937798986300}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Box_350x200x250_Prefab (12)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -2320,9 +2320,9 @@ GameObject:
   - component: {fileID: 1394004389616974628}
   - component: {fileID: 3832171926122080707}
   - component: {fileID: 8561112166517425806}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Box_350x200x250_Prefab (10)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -6318,9 +6318,9 @@ GameObject:
   - component: {fileID: 766320998654363133}
   - component: {fileID: 2899838220337066054}
   - component: {fileID: 5463327664761708474}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Box_350x200x250_Prefab (9)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -8057,7 +8057,7 @@ GameObject:
   - component: {fileID: 842554003976990260}
   - component: {fileID: 2383791290108270265}
   - component: {fileID: 7526037859172849850}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Cube (1)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -8331,9 +8331,9 @@ GameObject:
   - component: {fileID: 2540106524125169327}
   - component: {fileID: 3905835280264072051}
   - component: {fileID: 7934864052007676098}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Structure_Prefab
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -8704,9 +8704,9 @@ GameObject:
   - component: {fileID: 2006371077601379216}
   - component: {fileID: 3483749929900425142}
   - component: {fileID: 6448291327827654320}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Cube (3)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9330,9 +9330,9 @@ GameObject:
   - component: {fileID: 5768798482805342915}
   - component: {fileID: 2584730758953550736}
   - component: {fileID: 6937517061778681619}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Box_350x200x250_Prefab
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -10338,9 +10338,9 @@ GameObject:
   - component: {fileID: 1191012872308717117}
   - component: {fileID: 2484008060763304117}
   - component: {fileID: 842884564342589790}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Box_350x200x250_Prefab (13)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -12127,9 +12127,9 @@ GameObject:
   - component: {fileID: 7749184574126426085}
   - component: {fileID: 923139982366686096}
   - component: {fileID: 8704201609163651308}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Stairs_200x100x200_Prefab (2)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14307,9 +14307,9 @@ GameObject:
   - component: {fileID: 2764794833627939107}
   - component: {fileID: 44250136225348191}
   - component: {fileID: 6973690735578001508}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Stairs_200x100x200_Prefab(1)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -15792,9 +15792,9 @@ GameObject:
   - component: {fileID: 608717443903829557}
   - component: {fileID: 8037295366633799627}
   - component: {fileID: 8051803003733482231}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Ground
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4294967295
@@ -19867,9 +19867,9 @@ GameObject:
   - component: {fileID: 6909727529191556341}
   - component: {fileID: 5063864916781296555}
   - component: {fileID: 1014081492210697317}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Box_350x200x250_Prefab (7)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -20423,9 +20423,9 @@ GameObject:
   - component: {fileID: 8015376446399005990}
   - component: {fileID: 1572583711090629899}
   - component: {fileID: 3034819901943391375}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Cube
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20968,9 +20968,9 @@ GameObject:
   - component: {fileID: 1177898943979445982}
   - component: {fileID: 2097643059012806916}
   - component: {fileID: 4858945746256040692}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Box_350x200x250_Prefab (3)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -22157,9 +22157,9 @@ GameObject:
   - component: {fileID: 5625367157686298519}
   - component: {fileID: 5829921518918901436}
   - component: {fileID: 8595618241293922974}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Box_350x200x250_Prefab (1)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -22566,7 +22566,7 @@ GameObject:
   - component: {fileID: 4203248354470668180}
   - component: {fileID: 6301821414495245741}
   - component: {fileID: 4411748076108310836}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Cube (2)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -24468,9 +24468,9 @@ GameObject:
   - component: {fileID: 2047757890962589390}
   - component: {fileID: 8034333943393997383}
   - component: {fileID: 1888404552612995601}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Box_350x200x250_Prefab (2)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -24840,9 +24840,9 @@ GameObject:
   - component: {fileID: 1572829314429968402}
   - component: {fileID: 919702316926356459}
   - component: {fileID: 6978553909837748791}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Box_350x200x250_Prefab (11)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -25100,9 +25100,9 @@ GameObject:
   - component: {fileID: 1466489848018792649}
   - component: {fileID: 3054051827935849225}
   - component: {fileID: 2126881538805628476}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Box_350x200x250_Prefab (8)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 73
@@ -26996,6 +26996,14 @@ PrefabInstance:
     - target: {fileID: 9022427657192072119, guid: e1a309111015d7d429a8c39bd617044b, type: 3}
       propertyPath: m_Name
       value: saka
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022427657192072119, guid: e1a309111015d7d429a8c39bd617044b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022427657192072119, guid: e1a309111015d7d429a8c39bd617044b, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

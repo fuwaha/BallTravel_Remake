@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4084724386528930937}
   - component: {fileID: 6224684812495833684}
   - component: {fileID: 6785607063076262084}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}

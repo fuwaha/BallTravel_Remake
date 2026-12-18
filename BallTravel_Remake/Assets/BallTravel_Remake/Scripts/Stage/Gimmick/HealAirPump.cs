@@ -4,44 +4,45 @@ using UnityEngine;
 
 namespace BallTravel_Remake.Scripts.Stage.Gimmick
 {
+    //とると消える、その後一定時間で復活
     public class HealAirPump : MonoBehaviour
     {
-        //チェックポイントに触れた時点で使用済みなら、リトライしても復活させない
-        private bool _isUsedConfirmed = false;
-
-        //使って非アクティブになっても購読は残るので、リトライ時に自分で復活できる
+        //空気入れのモデル
+        private GameObject _airPumpModel;
+        //消えている時間
+        [SerializeField] private float _inActiveDuration = 20.0f;
+        //タイマー
+        private float _activateTimer = 0f; 
         private void Start()
         {
-            GameManager.Instance.OnCheckPointReached += ConfirmUsed;
-            GameManager.Instance.OnRespawn += Revive;
+            _airPumpModel = transform.GetChild(0).gameObject;
         }
 
-        private void OnDestroy()
+        void Update()
         {
-            GameManager.Instance.OnCheckPointReached -= ConfirmUsed;
-            GameManager.Instance.OnRespawn -= Revive;
-        }
+            if (_airPumpModel.activeSelf) return;
+            if (_inActiveDuration <= 0f) return;
+            if (GameManager.Instance.IsClear) return;
+            if (GameManager.Instance.IsOver) return;
+            if (GameManager.Instance.IsPause) return;
 
-        //チェックポイントに触れたとき: もう使っていたら使用済みで確定する
-        private void ConfirmUsed()
-        {
-            if (gameObject.activeSelf) return;
-            _isUsedConfirmed = true;
-        }
+            _activateTimer += Time.deltaTime;
 
-        //リトライ時: チェックポイント以降に使ったポンプだけ復活させる
-        private void Revive()
-        {
-            if (_isUsedConfirmed) return;
-            gameObject.SetActive(true);
+            if (_activateTimer >= _inActiveDuration)
+            {
+                _airPumpModel.SetActive(true);
+                _activateTimer = 0f;
+            }
         }
 
         private void OnTriggerEnter(Collider other)
         {
+            if (!_airPumpModel.activeSelf) return;
+
             if (other.TryGetComponent<Health>(out Health health))
             {
                 health.Heal(30f);
-                gameObject.SetActive(false);
+                _airPumpModel.SetActive(false);
             }
         }
     }
