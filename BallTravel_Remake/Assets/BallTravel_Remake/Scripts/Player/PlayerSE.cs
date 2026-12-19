@@ -34,6 +34,8 @@ namespace BallTravel_Remake.Scripts.Player
         private Dictionary<SEType, AudioClip> _seTable;
         private bool _isMoving;
         private bool _isWalkSEPlaying = false;
+        //クリップ未設定の警告を出した種類(同じ種類の警告は1回だけ出す)
+        private readonly HashSet<SEType> _warnedTypes = new HashSet<SEType>();
 
         void Awake()
         {
@@ -84,7 +86,8 @@ namespace BallTravel_Remake.Scripts.Player
         {
             if (_seTable.TryGetValue(type, out clip) && clip != null) return true;
 
-            Debug.LogWarning($"PlayerSE: {type} のクリップが設定されていない");
+            if (_warnedTypes.Add(type))
+                Debug.LogWarning($"PlayerSE: {type} のクリップが設定されていない");
             return false;
         }
 

@@ -36,13 +36,13 @@ namespace BallTravel_Remake.Scripts.UI
         void Start()
         {
             GameManager.Instance.OnGameClear += ShowClear;
-            GameManager.Instance.OnRespawn += HideClear;
+            GameManager.Instance.OnRetry += HideClear;
         }
 
         void OnDestroy()
         {
             GameManager.Instance.OnGameClear -= ShowClear;
-            GameManager.Instance.OnRespawn -= HideClear;
+            GameManager.Instance.OnRetry -= HideClear;
         }
 
         //クリア時にクリアタイムとランクを表示する

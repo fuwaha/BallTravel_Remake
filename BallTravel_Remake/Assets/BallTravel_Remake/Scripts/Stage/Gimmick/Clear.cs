@@ -10,8 +10,8 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
     public class Clear : MonoBehaviour
     {
         [SerializeField] private CurtainOpenAnim _curtainOpenAnim;
-        [Tooltip("クリアしたら肋木を消す")]
-        [SerializeField] private GameObject _rokuboku;
+        [Tooltip("クリアしたら消すものを設定")]
+        [SerializeField] private GameObject _deleteObj;
 
         //以下二つはすべてのレーンで設定するわけではないため、参照する場合はnullチェックを入れる
         [Tooltip("次のレーンの入り口を塞いでいる肋木も消す")]
@@ -30,13 +30,13 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
         private void Start()
         {
             GameManager.Instance.OnCheckPointReached += ConfirmCleared;
-            GameManager.Instance.OnRespawn += ResetCleared;
+            GameManager.Instance.OnRetry += ResetCleared;
         }
 
         private void OnDestroy()
         {
             GameManager.Instance.OnCheckPointReached -= ConfirmCleared;
-            GameManager.Instance.OnRespawn -= ResetCleared;
+            GameManager.Instance.OnRetry -= ResetCleared;
         }
 
         //チェックポイントに触れたとき: もう入っていたら確定する
@@ -53,7 +53,7 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
             if (_curtainOpenAnim.IsOpened) return;
             _isCleared = false;
 
-            _rokuboku.SetActive(true);
+            _deleteObj.SetActive(true);
             if (_nextRokuboku != null)
                 _nextRokuboku.SetActive(true);
             if (_checkPoint != null)
@@ -81,12 +81,24 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
         private async UniTaskVoid DeactivateNextFrame()
         {
             await UniTask.NextFrame(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
-            _rokuboku.SetActive(false);
+            _deleteObj.SetActive(false);
 
             if (_nextRokuboku != null)
                 _nextRokuboku.SetActive(false);
             if (_checkPoint != null)
                 _checkPoint.SetActive(true);
+        }
+
+        //デバッグ用の関数
+        public void DebugClear()
+        {
+            if (_isCleared) return;
+
+            _isCleared = true;
+            _curtainOpenAnim.CompleteLane();
+            GetComponent<SphereCollider>().enabled = false; // クリア判定のコライダーを無効化
+            _onPassed?.Invoke();
+            DeactivateNextFrame().Forget();
         }
     }
 }

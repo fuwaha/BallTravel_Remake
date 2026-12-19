@@ -9,6 +9,11 @@ namespace BallTravel_Remake.Scripts.Player
     {
         [SerializeField] private Camera _playerCamera;
         private Rigidbody _rb;
+        private SphereCollider _sphereCollider;
+        [Tooltip("リスポーン時に軌跡を消すため、子オブジェクトのTrailを入れる")]
+        [SerializeField] private TrailRenderer _trail;
+        [Tooltip("初期スポーンポイント(チェックポイントを通ってなければここに戻される)")]
+        [SerializeField] private Transform _startSpawnPoint;
 
         [SerializeField] private float _moveSpeed = 5f;
         [SerializeField] private float _sprintMoveSpeed = 3f;
@@ -26,6 +31,7 @@ namespace BallTravel_Remake.Scripts.Player
         //Transformのまま持つと、初期値がプレイヤー自身を指して一緒に動いてしまうため、値で保存する
         private Vector3 _respawnPosition;
         private Quaternion _respawnRotation;
+        public Quaternion RespawnRotation => _respawnRotation;
 
         private float _addJumpForceFromSeconds = 0f;
 
@@ -36,9 +42,17 @@ namespace BallTravel_Remake.Scripts.Player
         private void Awake()
         {
             _rb = GetComponent<Rigidbody>();
-            //最初のチェックポイントを通るまでは、開始位置に戻す
-            _respawnPosition = transform.position;
-            _respawnRotation = transform.rotation;
+            _sphereCollider = GetComponent<SphereCollider>();
+            //最初のチェックポイントを通るまでは、初期スポーンポイント(未設定なら開始位置)に戻す
+            if (_startSpawnPoint != null)
+            {
+                SetNewRespawnTransform(_startSpawnPoint);
+            }
+            else
+            {
+                _respawnPosition = transform.position;
+                _respawnRotation = transform.rotation;
+            }
             _addJumpForceFromSeconds = (_maxJumpForce - _minJumpForce) / _maxJumpForceSeconds;
         }
 
@@ -49,7 +63,7 @@ namespace BallTravel_Remake.Scripts.Player
             GameManager.Instance.OnExitPause += OnResume;
             GameManager.Instance.OnGameOver += OnGameEndStop;
             GameManager.Instance.OnGameClear += OnGameEndStop;
-            GameManager.Instance.OnRespawn += Respawn;
+            GameManager.Instance.OnRetry += Respawn;
         }
 
         private void OnDestroy()
@@ -58,7 +72,7 @@ namespace BallTravel_Remake.Scripts.Player
             GameManager.Instance.OnExitPause -= OnResume;
             GameManager.Instance.OnGameOver -= OnGameEndStop;
             GameManager.Instance.OnGameClear -= OnGameEndStop;
-            GameManager.Instance.OnRespawn -= Respawn;
+            GameManager.Instance.OnRetry -= Respawn;
         }
 
         //ゲームオーバー、クリアになったとき: ジャンプのためを捨てて、Rigidbodyを止める
@@ -222,15 +236,26 @@ namespace BallTravel_Remake.Scripts.Player
             _respawnRotation = newTransform.rotation;
         }
         
-        //リトライ時(OnRespawn)に呼ばれる: 止めていたRigidbodyを戻して、保存した位置に移動する
-        public void Respawn()
+        //リトライ時(OnRespawn)に呼ばれる: 保存した位置にワープしてから、止めていたRigidbodyを戻す
+        private void Respawn()
         {
+            //ワープ中に地形やゴールの判定に触れないよう、当たり判定を切っておく
+            _sphereCollider.enabled = false;
+
+            //transformだけだと補間に上書きされて途中で止まることがあるため、Rigidbody側の位置も直接入れる
+            _rb.position = _respawnPosition;
+            _rb.rotation = _respawnRotation;
+            transform.position = _respawnPosition;
+            transform.rotation = _respawnRotation;
+
+            //ワープ前の位置から伸びた軌跡が見えないよう、トレイルを消す
+            _trail.Clear();
+
             _rb.isKinematic = false;
             _rb.linearVelocity = Vector3.zero;
             _rb.angularVelocity = Vector3.zero;
 
-            transform.position = _respawnPosition;
-            transform.rotation = _respawnRotation;
+            _sphereCollider.enabled = true;
         }
     }
 }

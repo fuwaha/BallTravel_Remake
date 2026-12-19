@@ -35,14 +35,14 @@ namespace BallTravel_Remake.Scripts.Player
             _savedHealth = _maxHealth;
 
             OnDead += GameManager.Instance.FailGame;
-            GameManager.Instance.OnRespawn += ResetHealth;
+            GameManager.Instance.OnRetry += ResetHealth;
             GameManager.Instance.OnCheckPointReached += SaveHealth;
         }
 
         void OnDestroy()
         {
             OnDead -= GameManager.Instance.FailGame;
-            GameManager.Instance.OnRespawn -= ResetHealth;
+            GameManager.Instance.OnRetry -= ResetHealth;
             GameManager.Instance.OnCheckPointReached -= SaveHealth;
         }
 

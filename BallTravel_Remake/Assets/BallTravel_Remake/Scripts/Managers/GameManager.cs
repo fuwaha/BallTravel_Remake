@@ -14,7 +14,7 @@ namespace BallTravel_Remake.Scripts.Managers
         public event Action OnGameOver;
         public bool IsClear { get; private set; } = false;
         public bool IsOver { get; private set; } = false;
-        public event Action OnRespawn;
+        public event Action OnRetry;
 
         //チェックポイントに触れたときに発行するイベント
         //購読している側は、リトライで戻すための自分の状態を保存する
@@ -59,7 +59,7 @@ namespace BallTravel_Remake.Scripts.Managers
             Cursor.visible = false;
             IsOver = false;
             IsClear = false;
-            OnRespawn?.Invoke();
+            OnRetry?.Invoke();
             //チェックポイントに触れた時点のタイムから再開する
             Timer = _savedTimer;
             StartTimer();

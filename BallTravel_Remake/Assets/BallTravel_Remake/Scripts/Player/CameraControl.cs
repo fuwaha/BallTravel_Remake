@@ -15,22 +15,58 @@ namespace BallTravel_Remake.Scripts.Player
         [SerializeField] private LayerMask _obstacleLayer;
         [Tooltip("カメラが障害物との間に設ける間隔")]
         [SerializeField] private float _cameraRadius = 0.2f;
+        [Tooltip("コントローラー操作時の視点速度の補正値(入力 × deltaTime × この値)")]
+        [SerializeField] private float _gamepadSpeedScale = 100f;
+        [Tooltip("開始直後に視点入力を無視する時間(秒)")]
+        [SerializeField] private float _ignoreInputTime = 0.2f;
 
         private float _yaw = 0f;
         private float _pitch = 0f;
+        private float _ignoreInputTimer = 0f;
+        //リスポーン時に戻すため、開始時のピッチを保存しておく
+        private float _startPitch = 0f;
 
         private Quaternion CameraRotation =>
         Quaternion.Euler(_pitch,_yaw, 0f);
 
         void Start()
         {
+            //シーンに置いたカメラの向きから開始する(ピッチは-180〜180に直してから制限内に収める)
+            Vector3 euler = transform.eulerAngles;
+            _yaw = euler.y;
+            _pitch = Mathf.Clamp(Mathf.DeltaAngle(0f, euler.x), _minPitch, _maxPitch);
+            _startPitch = _pitch;
+
+            _ignoreInputTimer = _ignoreInputTime;
+
             transform.position =
             _target.position + transform.rotation * _offset;
         }
-        public void RotateCamera(Vector2 rotation)
+
+        //リスポーン時に呼ぶ: 指定の向きを正面にして、ピッチは開始時に戻す
+        public void ResetRotation(float yaw)
         {
-            _yaw += rotation.x * _cameraSpeed.x * Time.deltaTime;
-            _pitch -= rotation.y * _cameraSpeed.y * Time.deltaTime;
+            _yaw = yaw;
+            _pitch = _startPitch;
+            //フェード中に溜まった入力で振れないよう、少しの間入力を無視する
+            _ignoreInputTimer = _ignoreInputTime;
+        }
+        public void RotateCamera(Vector2 rotation, bool isUsingMouse)
+        {
+            //開始直後は読み込みで溜まった入力が入るので無視する
+            if (_ignoreInputTimer > 0f)
+            {
+                _ignoreInputTimer -= Time.deltaTime;
+                return;
+            }
+
+            //マウスはフレームごとの移動量なのでdeltaTimeを掛けない
+            Vector2 delta = isUsingMouse
+                ? rotation
+                : rotation * Time.deltaTime * _gamepadSpeedScale;
+
+            _yaw += delta.x * _cameraSpeed.x;
+            _pitch -= delta.y * _cameraSpeed.y;
             _pitch = Mathf.Clamp(_pitch, _minPitch, _maxPitch);
         }
 

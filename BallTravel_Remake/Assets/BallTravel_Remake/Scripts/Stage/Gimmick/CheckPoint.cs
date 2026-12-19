@@ -25,10 +25,6 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
                 Destroy(this);
                 Destroy(GetComponent<BoxCollider>());
             }
-            else
-            {
-                Debug.Log("PlayerControlが検出できなかった");
-            }
         }
     }
 }

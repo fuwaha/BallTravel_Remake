@@ -7340,6 +7340,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.09903908, y: 2.2886102, z: 1.5310898}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &2419440476293656463
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8348897248939786945}
+  m_Layer: 3
+  m_Name: StartSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8348897248939786945
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2419440476293656463}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5251648407959815429}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2419903811504389167
 GameObject:
   m_ObjectHideFlags: 0
@@ -13870,6 +13901,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8348897248939786945}
+  - {fileID: 5061046198029577172}
   - {fileID: 6432868992031769551}
   - {fileID: 1415977089784901536}
   - {fileID: 4962346745667432801}
@@ -13882,7 +13915,6 @@ Transform:
   - {fileID: 8452782089280876765}
   - {fileID: 7969606566340266967}
   - {fileID: 3713516268880347276}
-  - {fileID: 5061046198029577172}
   - {fileID: 5479576715151002746}
   - {fileID: 2146106341544929868}
   m_Father: {fileID: 0}
@@ -21080,9 +21112,9 @@ GameObject:
   - component: {fileID: 1186055648479971578}
   - component: {fileID: 6783801748443879315}
   - component: {fileID: 4600743153650072028}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Stairs_200x100x200_Prefab (1)
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -27149,6 +27181,10 @@ PrefabInstance:
       propertyPath: m_Parameters.shadowBias
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9024808445100382077, guid: 5b12789a4cf437242adf0c1e48e8037a, type: 3}
+      propertyPath: _startSpawnPoint
+      value: 
+      objectReference: {fileID: 8348897248939786945}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

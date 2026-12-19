@@ -590,6 +590,11 @@ Transform:
   - {fileID: 7569381540307673967}
   - {fileID: 4757481190718989440}
   - {fileID: 1934715042863141241}
+  - {fileID: 6281577404629170250}
+  - {fileID: 5577990845977717004}
+  - {fileID: 4447224563918071162}
+  - {fileID: 991703169623520627}
+  - {fileID: 3583557067896486683}
   m_Father: {fileID: 8999883779880773079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1959932065906012922
@@ -786,6 +791,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3484773903166464990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2351832510539481186
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5476900792542414415}
+  m_Layer: 0
+  m_Name: StartSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5476900792542414415
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2351832510539481186}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8999883779880773079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2624870130470661570
 GameObject:
@@ -1213,6 +1249,152 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.8, z: 1.0000001}
   m_Center: {x: 0, y: 0.4, z: 0}
+--- !u!1 &3086870423853800975
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3583557067896486683}
+  - component: {fileID: 3217546805620371768}
+  m_Layer: 3
+  m_Name: Grass (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3583557067896486683
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3086870423853800975}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.70710576, z: -0, w: 0.70710784}
+  m_LocalPosition: {x: -26.36, y: 0, z: 34.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2706552606960957486}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &3217546805620371768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3086870423853800975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11942c89fe641744cabeca49237ef5c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallTravel_Remake.Scripts.Stage.Environment.GrasslandPatch
+  _drawingMode: 0
+  _isReceiveShadows: 1
+  _grassTypes:
+  - _prefab: {fileID: 4137964419833214596, guid: 29be6da4dd2441d428a49a661548869a, type: 3}
+    _weight: 0.65
+    _midMesh: {fileID: 0}
+    _farMesh: {fileID: 0}
+  _size: {x: 115.9, y: 21.6}
+  _edgeMargin: 0.18
+  _spacing: 1.07
+  _density: 1
+  _clusterScale: 0.42
+  _seed: 2409
+  _scaleMin: 0.4
+  _scaleMax: 1.2
+  _isAlignToNormal: 0
+  _rootDepth: 0.025
+  _isRaycast: 0
+  _groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _rayStartHeight: 2
+  _heightRange: 0.5
+  _maxSlope: 40
+  _lodMode: 0
+  _fadeDuration: 1.61
+  _midDistance: 8.11
+  _farDistance: 12
+  _hysteresis: 0.5
+--- !u!1 &3193327197079588610
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5577990845977717004}
+  - component: {fileID: 6722709106046133540}
+  m_Layer: 3
+  m_Name: Grass (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5577990845977717004
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3193327197079588610}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.8, y: 0, z: 103.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2706552606960957486}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6722709106046133540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3193327197079588610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11942c89fe641744cabeca49237ef5c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallTravel_Remake.Scripts.Stage.Environment.GrasslandPatch
+  _drawingMode: 0
+  _isReceiveShadows: 1
+  _grassTypes:
+  - _prefab: {fileID: 4137964419833214596, guid: 29be6da4dd2441d428a49a661548869a, type: 3}
+    _weight: 0.65
+    _midMesh: {fileID: 0}
+    _farMesh: {fileID: 0}
+  _size: {x: 84.8, y: 33.9}
+  _edgeMargin: 0.18
+  _spacing: 1.07
+  _density: 1
+  _clusterScale: 0.42
+  _seed: 2409
+  _scaleMin: 0.4
+  _scaleMax: 1.2
+  _isAlignToNormal: 0
+  _rootDepth: 0.025
+  _isRaycast: 0
+  _groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _rayStartHeight: 2
+  _heightRange: 0.5
+  _maxSlope: 40
+  _lodMode: 0
+  _fadeDuration: 1.61
+  _midDistance: 8.11
+  _farDistance: 12
+  _hysteresis: 0.5
 --- !u!1 &3257594250208155644
 GameObject:
   m_ObjectHideFlags: 0
@@ -2510,6 +2692,152 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &5173929596807890418
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4447224563918071162}
+  - component: {fileID: 2033199235948690255}
+  m_Layer: 3
+  m_Name: Grass (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4447224563918071162
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5173929596807890418}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.8, y: 0, z: -19.57}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2706552606960957486}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2033199235948690255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5173929596807890418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11942c89fe641744cabeca49237ef5c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallTravel_Remake.Scripts.Stage.Environment.GrasslandPatch
+  _drawingMode: 0
+  _isReceiveShadows: 1
+  _grassTypes:
+  - _prefab: {fileID: 4137964419833214596, guid: 29be6da4dd2441d428a49a661548869a, type: 3}
+    _weight: 0.65
+    _midMesh: {fileID: 0}
+    _farMesh: {fileID: 0}
+  _size: {x: 35.8, y: 27.3}
+  _edgeMargin: 0.18
+  _spacing: 1.07
+  _density: 1
+  _clusterScale: 0.42
+  _seed: 2409
+  _scaleMin: 0.4
+  _scaleMax: 1.2
+  _isAlignToNormal: 0
+  _rootDepth: 0.025
+  _isRaycast: 0
+  _groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _rayStartHeight: 2
+  _heightRange: 0.5
+  _maxSlope: 40
+  _lodMode: 0
+  _fadeDuration: 1.61
+  _midDistance: 8.11
+  _farDistance: 12
+  _hysteresis: 0.5
+--- !u!1 &5215154863703182963
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 991703169623520627}
+  - component: {fileID: 8934144466989085268}
+  m_Layer: 3
+  m_Name: Grass (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &991703169623520627
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5215154863703182963}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.70710576, z: -0, w: 0.70710784}
+  m_LocalPosition: {x: 21.44, y: 0, z: 34.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2706552606960957486}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &8934144466989085268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5215154863703182963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11942c89fe641744cabeca49237ef5c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallTravel_Remake.Scripts.Stage.Environment.GrasslandPatch
+  _drawingMode: 0
+  _isReceiveShadows: 1
+  _grassTypes:
+  - _prefab: {fileID: 4137964419833214596, guid: 29be6da4dd2441d428a49a661548869a, type: 3}
+    _weight: 0.65
+    _midMesh: {fileID: 0}
+    _farMesh: {fileID: 0}
+  _size: {x: 115.9, y: 23.2}
+  _edgeMargin: 0.18
+  _spacing: 1.07
+  _density: 1
+  _clusterScale: 0.42
+  _seed: 2409
+  _scaleMin: 0.4
+  _scaleMax: 1.2
+  _isAlignToNormal: 0
+  _rootDepth: 0.025
+  _isRaycast: 0
+  _groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _rayStartHeight: 2
+  _heightRange: 0.5
+  _maxSlope: 40
+  _lodMode: 0
+  _fadeDuration: 1.61
+  _midDistance: 8.11
+  _farDistance: 12
+  _hysteresis: 0.5
 --- !u!1 &5438425537838367377
 GameObject:
   m_ObjectHideFlags: 0
@@ -4368,6 +4696,79 @@ MonoBehaviour:
   m_DeprecatedInstances: []
   m_AutoRefresh: 1
   m_Seed: 1901070863
+--- !u!1 &8794034189194070131
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6281577404629170250}
+  - component: {fileID: 7481438185216846589}
+  m_Layer: 3
+  m_Name: Grass
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6281577404629170250
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8794034189194070131}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.8, y: 0, z: 39.45}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2706552606960957486}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7481438185216846589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8794034189194070131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11942c89fe641744cabeca49237ef5c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallTravel_Remake.Scripts.Stage.Environment.GrasslandPatch
+  _drawingMode: 0
+  _isReceiveShadows: 1
+  _grassTypes:
+  - _prefab: {fileID: 4137964419833214596, guid: 29be6da4dd2441d428a49a661548869a, type: 3}
+    _weight: 0.65
+    _midMesh: {fileID: 0}
+    _farMesh: {fileID: 0}
+  _size: {x: 26.8, y: 91.9}
+  _edgeMargin: 0.18
+  _spacing: 0.76
+  _density: 1
+  _clusterScale: 0.42
+  _seed: 2409
+  _scaleMin: 0.4
+  _scaleMax: 1.2
+  _isAlignToNormal: 0
+  _rootDepth: 0.025
+  _isRaycast: 0
+  _groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _rayStartHeight: 2
+  _heightRange: 0.5
+  _maxSlope: 40
+  _lodMode: 0
+  _fadeDuration: 1.61
+  _midDistance: 8.11
+  _farDistance: 12
+  _hysteresis: 0.5
 --- !u!1 &8878474429192592980
 GameObject:
   m_ObjectHideFlags: 0
@@ -4671,6 +5072,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 5476900792542414415}
   - {fileID: 1230378887902084996}
   - {fileID: 8277985362280513770}
   - {fileID: 2706552606960957486}
@@ -68877,7 +69279,8 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7226807733250778081, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1243547276285556212, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
@@ -133428,6 +133831,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 9024808445100382077, guid: 5b12789a4cf437242adf0c1e48e8037a, type: 3}
+      propertyPath: _startSpawnPoint
+      value: 
+      objectReference: {fileID: 5476900792542414415}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -229595,6 +230002,7 @@ PrefabInstance:
     - {fileID: 5079236813135261031, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
     - {fileID: 7032879614839606844, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
     - {fileID: 6387755581678303156, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
+    - {fileID: 7226807733250778081, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1243547276285556212, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
@@ -261936,7 +262344,8 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7226807733250778081, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a711f51c4919fbc40b406db4fc2fb086, type: 3}

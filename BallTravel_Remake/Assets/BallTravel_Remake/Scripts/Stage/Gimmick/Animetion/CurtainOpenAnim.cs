@@ -17,9 +17,6 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
         [Tooltip("幕を開くのに必要なゴールネットの数")]
         [SerializeField] private int _requiredCount = 4;
 
-        [Tooltip("幕が開き始めたときに呼ぶ処理(DoorOpenAnim.Open()など)")]
-        [SerializeField] private UnityEvent _onOpened;
-
         private int _completeCount = 0;
         //チェックポイントに触れた時点のカウント(リトライ時にここへ戻す)
         private int _savedCount = 0;
@@ -30,13 +27,13 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
         private void Start()
         {
             GameManager.Instance.OnCheckPointReached += SaveCount;
-            GameManager.Instance.OnRespawn += RestoreCount;
+            GameManager.Instance.OnRetry += RestoreCount;
         }
 
         private void OnDestroy()
         {
             GameManager.Instance.OnCheckPointReached -= SaveCount;
-            GameManager.Instance.OnRespawn -= RestoreCount;
+            GameManager.Instance.OnRetry -= RestoreCount;
         }
 
         private void SaveCount()
@@ -62,7 +59,6 @@ namespace BallTravel_Remake.Scripts.Stage.Gimmick
         private void OpenCurtain()
         {
             IsOpened = true;
-            _onOpened?.Invoke();
             // 左右の幕を開くアニメーション
             // アニメーションが終わったら両方のカーテンを非表示にする
             DOTween.Sequence()

@@ -37,7 +37,7 @@ namespace BallTravel_Remake.Scripts.Player
             GameManager.Instance.OnExitPause += EnablePlayerInput;
             GameManager.Instance.OnGameOver += DisablePlayerInput;
             GameManager.Instance.OnGameClear += DisablePlayerInput;
-            GameManager.Instance.OnRespawn += EnablePlayerInput;
+            GameManager.Instance.OnRetry += EnablePlayerInput;
         }
 
         private void DisablePlayerInput() { _playerInputAction.Disable(); }
@@ -49,7 +49,7 @@ namespace BallTravel_Remake.Scripts.Player
             GameManager.Instance.OnExitPause -= EnablePlayerInput;
             GameManager.Instance.OnGameOver -= DisablePlayerInput;
             GameManager.Instance.OnGameClear -= DisablePlayerInput;
-            GameManager.Instance.OnRespawn -= EnablePlayerInput;
+            GameManager.Instance.OnRetry -= EnablePlayerInput;
 
             //Disposeだけだと有効のまま残り警告が出るため、先に無効にする
             _actions?.Disable();

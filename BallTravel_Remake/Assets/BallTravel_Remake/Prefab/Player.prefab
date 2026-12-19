@@ -536,6 +536,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallTravel.Scripts.Player.PlayerControll
   _playerCamera: {fileID: 7784613574417441122}
+  _trail: {fileID: 8752630957412973647}
   _moveSpeed: 5
   _sprintMoveSpeed: 3
   _maxJumpForceSeconds: 1
@@ -1176,13 +1177,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BallTravel.Scripts.Player.CameraControll
   _target: {fileID: 302176405392522827}
   _offset: {x: 0, y: 0.5, z: -2}
-  _cameraSpeed: {x: 20, y: 20}
+  _cameraSpeed: {x: 0.3, y: 0.3}
   _minPitch: -30
   _maxPitch: 70
   _obstacleLayer:
     serializedVersion: 2
     m_Bits: 72
   _cameraRadius: 0.2
+  _gamepadSpeedScale: 100
+  _ignoreInputTime: 0.2
 --- !u!20 &7784613574417441122
 Camera:
   m_ObjectHideFlags: 0

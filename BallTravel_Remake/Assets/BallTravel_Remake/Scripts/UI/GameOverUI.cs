@@ -25,13 +25,13 @@ namespace BallTravel_Remake.Scripts.UI
         void Start()
         {
             GameManager.Instance.OnGameOver += ShowGameOver;
-            GameManager.Instance.OnRespawn += HideGameOver;
+            GameManager.Instance.OnRetry += HideGameOver;
         }
 
         void OnDestroy()
         {
             GameManager.Instance.OnGameOver -= ShowGameOver;
-            GameManager.Instance.OnRespawn -= HideGameOver;
+            GameManager.Instance.OnRetry -= HideGameOver;
         }
 
         //ゲームオーバーになったときにパネルを表示する
